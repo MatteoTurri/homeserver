@@ -12,7 +12,7 @@
     mode: "0644"
   vars:
     rtcwake:
-      date: "+10hours30min"
+      date: "+9hours"
   notify: Reload systemd and restart rtcwake timer
 
 - name: Install rtcwake timer
@@ -24,7 +24,7 @@
     mode: "0644"
   vars:
     rtcwaketimer:
-      hour: "21:30:00"
+      hour: "23:30:00"
   notify: Reload systemd and restart rtcwake timer
 
 - name: Enable and start rtcwake timer

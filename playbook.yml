@@ -24,6 +24,8 @@
         state: restarted
 
   tasks:
+    - name: Set system timezone
+      ansible.builtin.import_tasks: tasks/timezone.yml
     - name: Ensure that ZFS is set up correctly
       ansible.builtin.import_tasks: tasks/zfs.yml
     - name: Setup wireguard
