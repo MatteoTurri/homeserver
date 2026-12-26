@@ -24,3 +24,9 @@
     - Music
     - Pictures
     - Videos
+
+- name: Enable monthly ZFS scrub timer
+  ansible.builtin.systemd:
+    name: zfs-scrub-monthly@data.timer
+    enabled: true
+    state: started
