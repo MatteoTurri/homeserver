@@ -10,6 +10,7 @@ services:
     volumes:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ${UPLOAD_LOCATION}:/data
+      - ./cache:/cache
       - /etc/localtime:/etc/localtime:ro
       - /mnt/data/Pictures:/mnt/Pictures
       - /mnt/data/Videos/Personali:/mnt/Videos
@@ -36,6 +37,9 @@ services:
       - model-cache:/cache
     env_file:
       - .env
+    environment:
+      # v4 defaults to v2, meant to be equivalent, but immich-app/immich#33286 reports different search results
+      MACHINE_LEARNING_MODEL_REVISION: main
     restart: always
     healthcheck:
       disable: false
