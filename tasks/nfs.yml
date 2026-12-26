@@ -2,12 +2,16 @@
   ansible.builtin.import_role:
     name: geerlingguy.nfs
   vars:
+    nfs_options: rw,sync,all_squash,anonuid=1000,anongid=1000
+    # Only the home network and the VPN
+    nfs_clients: >-
+      192.168.1.0/24({{ nfs_options }})
+      {{ address_range_ipv4 }}({{ nfs_options }})
+      {{ address_range_ipv6 }}({{ nfs_options }})
     nfs_exports:
-      [
-        "/mnt/data/Backups    *(rw,sync,all_squash,anonuid=1000,anongid=1000)",
-        "/mnt/data/Documents    *(rw,sync,all_squash,anonuid=1000,anongid=1000)",
-        "/mnt/data/Downloads    *(rw,sync,all_squash,anonuid=1000,anongid=1000)",
-        "/mnt/data/Music    *(rw,sync,all_squash,anonuid=1000,anongid=1000)",
-        "/mnt/data/Pictures    *(rw,sync,all_squash,anonuid=1000,anongid=1000)",
-        "/mnt/data/Videos    *(rw,sync,all_squash,anonuid=1000,anongid=1000)",
-      ]
+      - "/mnt/data/Backups {{ nfs_clients }}"
+      - "/mnt/data/Documents {{ nfs_clients }}"
+      - "/mnt/data/Downloads {{ nfs_clients }}"
+      - "/mnt/data/Music {{ nfs_clients }}"
+      - "/mnt/data/Pictures {{ nfs_clients }}"
+      - "/mnt/data/Videos {{ nfs_clients }}"
