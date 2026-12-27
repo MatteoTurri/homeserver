@@ -25,7 +25,7 @@ ansible-playbook -i hosts.ini playbook.yml --ask-vault-pass --ask-become-pass
 Run from a specific task:
 
 ```sh
-ansible-playbook -i hosts.ini playbook.yml --ask-vault-pass --ask-become-pass --start-at-task "Deploy Immich"
+ansible-playbook -i hosts.ini playbook.yml --ask-vault-pass --ask-become-pass --start-at-task "Create Immich directories"
 ```
 
 Test locally with Vagrant:
