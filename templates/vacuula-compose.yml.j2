@@ -1,0 +1,41 @@
+name: vacuula
+
+services:
+  vacuula:
+    container_name: vacuula
+    image: ghcr.io/vacuula/vacuula:{{ vacuula_version }}
+    # Required for mDNS
+    network_mode: host
+    environment:
+      VACUULA_PORT: "8050"
+      # The robot stores this port, it must be between 100 and 999
+      GEN3_PORT: "335"
+      GEN3_ENABLED: "True"
+      GEN4_ENABLED: "False"
+      MDNS_ENABLED: "True"
+      # The installer copies this timezone to the robot
+      TZ: Europe/Rome
+      # Set to the LAN address only if the wrong one is announced via mDNS (and update the healthcheck)
+      # HOST_IP:
+    volumes:
+      # Contains ssl/, whose certificate is installed on the robot: if it is lost, the robot must be set up again.
+      # Without the directory the container must not start, or it would generate a new certificate
+      - type: bind
+        source: /mnt/data/Vacuula
+        target: /server/data
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8050/api/server"]
+      # Every check adds a line to the log
+      interval: 5m
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

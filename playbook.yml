@@ -10,6 +10,7 @@
     - vars/wireguard.yml
     - vars/wireguard_private.yml
     - vars/immich.yml
+    - vars/vacuula.yml
 
   handlers:
     - name: Restart minidlna
@@ -42,3 +43,5 @@
       ansible.builtin.import_tasks: tasks/powertop.yml
     - name: Ensure that minidlna is installed and enabled
       ansible.builtin.import_tasks: tasks/minidlna.yml
+    - name: Deploy Vacuula
+      ansible.builtin.import_tasks: tasks/vacuula.yml

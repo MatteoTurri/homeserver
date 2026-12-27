@@ -1,0 +1,28 @@
+---
+- name: Create Vacuula directories
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    mode: "{{ item.mode }}"
+    owner: root
+    group: root
+  loop:
+    - path: /opt/vacuula
+      mode: "0755"
+    - path: /mnt/data/Vacuula
+      mode: "0700"
+
+- name: Create Vacuula docker-compose file
+  ansible.builtin.template:
+    src: templates/vacuula-compose.yml.j2
+    dest: /opt/vacuula/docker-compose.yml
+    mode: "0644"
+
+- name: Deploy Vacuula stack
+  community.docker.docker_compose_v2:
+    project_src: /opt/vacuula
+    state: present
+    wait: true
+    wait_timeout: 120
+  # With --check the project directory does not exist before the first deploy
+  ignore_errors: "{{ ansible_check_mode }}"

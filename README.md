@@ -46,3 +46,4 @@ vagrant up
 | NFS | Shares for Backups, Documents, Downloads, Music, Pictures, Videos |
 | Powertop | Power optimization |
 | MiniDLNA | DLNA media server on port 8200 |
+| Vacuula | Local server for Neato robots, web UI on port 8050 (no login, never expose it to the internet) and robot on port 335 |
